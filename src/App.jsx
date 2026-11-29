@@ -1,6 +1,6 @@
 import "./App.css";
 import StudentCard from "./components/StudentCard.jsx";
-import StudentImage from "./assets/student.jpg";
+import StudentImage from "./assets/hero.png";
 
 const etudiants = 
 [{
