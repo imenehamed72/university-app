@@ -1,24 +1,58 @@
 import "./App.css";
-import heroImg from "./assets/hero.png";
+import StudentCard from "./components/StudentCard.jsx";
+import StudentImage from "./assets/student.jpg";
 
+const etudiants = 
+[{
+  Nom: "Hamed",
+  Prénom: "Imene",
+  Email: "imenehamed72@gmail.com",
+  Téléphone: "+216 22 598 878",
+  Filière: "Génie Logiciel et Systèmes d'Information",
+  Année: "2ème année",
+  Groupe: "GLSI2 A",
+  Ville: "Mahdia",
+  Image: StudentImage,
+},
+{ Nom: "Ben Ali", 
+  Prénom: "Ahmed", 
+  Email: "ahmed.benali@gmail.com",
+  Téléphone: "+216 12 345 678",
+  Filiére: "Génie Mécanique",
+  Année: "3ème année",
+  Groupe: "GM3 B",
+  Ville: "Sousse",
+  Image: StudentImage,
+},
+{
+  Nom: "Sarra",
+  Prénom: "Trabelsi",
+  Email: "sarra.trabelsi@gmail.com",
+  Téléphone: "+216 98 765 432",
+  Filière: "Génie Civil",
+  Année: "4ème année",
+  Groupe: "GC4 C",
+  Ville: "Tunis",
+  Image: StudentImage,
+}
+];
 function App() {
-  return (
-    <div className="card-container">
-      <div className="student-card">
-        <img src={heroImg} alt="Student Avatar" className="avatar" />
-        <h1 className="title">Fiche étudiant</h1>
-       <p><strong>Nom & Prénom :</strong> Hamed Imene </p>
-       <p><strong>Email :</strong> imenehamed72@gmail.com</p>
-       <p><strong>Téléphone :</strong> +216 22 598 878</p>
-       <p><strong>Filière :</strong> Génie Logiciel et Systèmes d'Information</p>
-       <p><strong>Année d'étude :</strong> </p>
-       <p><strong>Groupe :</strong> GLSI2 A</p>
-       <p><strong>Ville :</strong> Mahdia</p>
-       <a href="mailto:imenehamed72@gmail.com" className="contact-btn">
-          Contacter
-       </a>
-      </div>
-   </div>
+ return ( 
+  <div className="container">
+    {etudiants.map((etudiant) => (
+      <StudentCard 
+        pronom={etudiant.Prénom}
+        nom={etudiant.Nom}
+        key={etudiant.Email}
+       telephone={etudiant.Téléphone}
+       filiere={etudiant.Filière}
+       annee={etudiant.Année}
+       groupe={etudiant.Groupe}
+       ville={etudiant.Ville}
+       image={etudiant.Image}
+    />  
+    ))}
+  </div>
  );
 }
 
