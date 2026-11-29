@@ -1,5 +1,6 @@
 import "./App.css";
 import StudentCard from "./components/StudentCard.jsx";
+import StudentForm from "./components/StudentForm.jsx";
 import StudentImage from "./assets/Student.png";
 import StudentImage2 from "./assets/studentImage.png";
 import { useState } from "react";
@@ -7,72 +8,66 @@ import { useState } from "react";
 const etudiantsInitiaux = [
   {
     id: 1,
-    Nom: "Hamed",
-    Prénom: "Imene",
-    Email: "imenehamed72@gmail.com",
-    Téléphone: "+216 22 598 878",
-    Filière: "Génie Logiciel et Systèmes d'Information",
-    Année: "2ème année",
-    Groupe: "GLSI2 A",
-    Ville: "Mahdia",
-    Image: StudentImage2,
+    nom: "Hamed",
+    prenom: "Imene",
+    email: "imenehamed72@gmail.com",
+    telephone: "+216 22 598 878",
+    filiere: "Génie Logiciel et Systèmes d'Information",
+    annee: "2ème année",
+    groupe: "GLSI2 A",
+    ville: "Mahdia",
+    image: StudentImage2,
   },
   {
     id: 2,
-    Nom: "Ben Ali",
-    Prénom: "Ahmed",
-    Email: "ahmed.benali@gmail.com",
-    Téléphone: "+216 12 345 678",
-    Filière: "Génie Mécanique",
-    Année: "3ème année",
-    Groupe: "GM3 B",
-    Ville: "Sousse",
-    Image: StudentImage,
+    nom: "Ben Ali",
+    prenom: "Ahmed",
+    email: "ahmed.benali@gmail.com",
+    telephone: "+216 12 345 678",
+    filiere: "Génie Mécanique",
+    annee: "3ème année",
+    groupe: "GM3 B",
+    ville: "Sousse",
+    image: StudentImage,
   },
   {
     id: 3,
-    Nom: "Trabelsi",
-    Prénom: "Sarra",
-    Email: "sarra.trabelsi@gmail.com",
-    Téléphone: "+216 11 111 111",
-    Filière: "Licence Computer Science",
-    Année: "1ère année",
-    Groupe: "LCS 1",
-    Ville: "",
-    Image: StudentImage2,
+    nom: "Trabelsi",
+    prenom: "Sarra",
+    email: "sarra.trabelsi@gmail.com",
+    telephone: "+216 11 111 111",
+    filiere: "Licence Computer Science",
+    annee: "1ère année",
+    groupe: "LCS 1",
+    ville: "",
+    image: StudentImage2,
   },
   {
     id: 4,
-    Nom: "Khalfallh",
-    Prénom: "Mariem",
-    Email: "mariem.khalfallh@gmail.com",
-    Téléphone: "+216 22 222 222",
-    Filière: "Licence Business Computing",
-    Année: "2ème année",
-    Groupe: "LBC 2",
-    Ville: "",
-    Image: StudentImage2,
+    nom: "Khalfallh",
+    prenom: "Mariem",
+    email: "mariem.khalfallh@gmail.com",
+    telephone: "+216 22 222 222",
+    filiere: "Licence Business Computing",
+    annee: "2ème année",
+    groupe: "LBC 2",
+    ville: "",
+    image: StudentImage2,
   },
 ];
 
 function App() {
   const [etudiants, setEtudiants] = useState(etudiantsInitiaux);
   const [recherche, setRecherche] = useState("");
+  const [etudiantAModifier, setEtudiantAModifier] = useState(null);
 
-  function ajouterEtudiant() {
-    const nouveauEtudiant = {
-      id: etudiants.length + 1,
-      Nom: "Ben Salem",
-      Prénom: "Yassine",
-      Email: "yassine.bensalem@gmail.com",
-      Téléphone: "+216 99 888 777",
-      Filière: "Génie Logiciel et Systèmes d'Information",
-      Année: "2ème année",
-      Groupe: "GLSI2 B",
-      Ville: "Sfax",
-      Image: StudentImage,
+  function ajouterEtudiant(nouvelEtudiant) {
+    const etudiantAvecId = {
+      ...nouvelEtudiant,
+      id: Date.now(),
+      image: nouvelEtudiant.image || StudentImage,
     };
-    setEtudiants([...etudiants, nouveauEtudiant]);
+    setEtudiants((anciens) => [...anciens, etudiantAvecId]);
   }
 
   function supprimerEtudiant(id) {
@@ -80,22 +75,31 @@ function App() {
   }
 
   function modifierEtudiant(id) {
-    const nouveauPrenom = prompt("Saisir le nouveau prénom :");
-    if (nouveauPrenom !== null && nouveauPrenom.trim() !== "") {
-      setEtudiants((anciens) =>
-        anciens.map((e) =>
-          e.id === id ? { ...e, Prénom: nouveauPrenom } : e
-        )
-      );
-    }
+    setEtudiantAModifier(etudiants.find((e) => e.id === id));
+  }
+
+  function enregistrerModification(etudiantModifie) {
+    setEtudiants((anciensEtudiants) =>
+      anciensEtudiants.map((e) =>
+        e.id === etudiantModifie.id ? { ...etudiantModifie, id: e.id } : e
+      )
+    );
+    setEtudiantAModifier(null);
   }
 
   const etudiantsFiltres = etudiants.filter((etudiant) =>
-    etudiant.Filière.toLowerCase().includes(recherche.toLowerCase())
+    etudiant.filiere.toLowerCase().includes(recherche.toLowerCase())
   );
 
   return (
     <>
+      <StudentForm
+        key={etudiantAModifier ? etudiantAModifier.id : "new"}
+        onAjouterEtudiant={ajouterEtudiant}
+        etudiantAModifier={etudiantAModifier}
+        onModifierEtudiant={enregistrerModification}
+      />
+
       <div className="actions">
         <input
           type="text"
@@ -103,7 +107,6 @@ function App() {
           value={recherche}
           onChange={(e) => setRecherche(e.target.value)}
         />
-        <button onClick={ajouterEtudiant}>Ajouter un étudiant</button>
       </div>
 
       <div className="container">
@@ -111,20 +114,20 @@ function App() {
           <StudentCard
             key={etudiant.id}
             id={etudiant.id}
-            prenom={etudiant.Prénom}
-            nom={etudiant.Nom}
-            email={etudiant.Email}
-            telephone={etudiant.Téléphone}
-            filiere={etudiant.Filière}
-            annee={etudiant.Année}
-            groupe={etudiant.Groupe}
-            ville={etudiant.Ville}
-            image={etudiant.Image}
+            prenom={etudiant.prenom}
+            nom={etudiant.nom}
+            email={etudiant.email}
+            telephone={etudiant.telephone}
+            filiere={etudiant.filiere}
+            annee={etudiant.annee}
+            groupe={etudiant.groupe}
+            ville={etudiant.ville}
+            image={etudiant.image}
             onSupprimer={supprimerEtudiant}
             onModifier={modifierEtudiant}
           />
         ))}
-        {etudiantsFiltres.length === 0 && <p>Aucun étudiant trouvé.</p>}
+        {etudiantsFiltres.length === 0 && <p>Aucun étudiant trouvé pour cette filière.</p>}
       </div>
     </>
   );

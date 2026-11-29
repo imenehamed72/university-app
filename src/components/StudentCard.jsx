@@ -36,8 +36,8 @@ function StudentCard(props) {
         <a href={`mailto:${props.email}`}>
           <button>Contacter</button>
         </a>
-        <button onClick={() => props.onModifier(props.id)}>Modifier</button>
-        <button onClick={() => props.onSupprimer(props.id)}>Supprimer</button>
+        <button onClick={() => onModifier(etudiant)}>Modifier</button>
+        <button onClick={() => onSupprimer(etudiant)}>Supprimer</button>
       </div>
     </div>
   );
