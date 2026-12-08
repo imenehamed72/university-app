@@ -2,23 +2,45 @@ import { useState, useContext } from "react";
 import "./Etudiants.css";
 import StudentCard from "../components/StudentCard";
 import StudentForm from "../components/StudentForm";
-import { StudentContext } from "../context/StudentContext";
+import { StudentContext } from "../context/StudentProvider";
 
 function Etudiants() {
-  const { etudiants, ajouterEtudiant, supprimerEtudiant, modifierEtudiant } =
+  const { etudiants, loading, error, ajouterEtudiant, supprimerEtudiant, modifierEtudiant } =
     useContext(StudentContext);
 
   const [recherche, setRecherche] = useState("");
   const [etudiantAModifier, setEtudiantAModifier] = useState(null);
 
+  function fermerFormulaire() {
+    setEtudiantAModifier(null);
+  }
+
+  // Ajouter un étudiant
+  async function handleAjouter(nouvelEtudiant) {
+    try {
+      await ajouterEtudiant(nouvelEtudiant);
+      fermerFormulaire();
+    } catch (err) {
+      console.error(err.message);
+    }
+  }
+
+  // Enregistrer une modification
+  async function handleModifier(etudiantModifie) {
+    try {
+      await modifierEtudiant(etudiantAModifier.id, etudiantModifie);
+      fermerFormulaire();
+    } catch (err) {
+      console.error(err.message);
+    }
+  }
+
   function selectionnerEtudiant(id) {
     setEtudiantAModifier(etudiants.find((e) => e.id === id));
   }
 
-  function enregistrerModification(etudiantModifie) {
-    modifierEtudiant({ ...etudiantModifie, id: etudiantAModifier.id });
-    setEtudiantAModifier(null);
-  }
+  if (loading) return <p className="message">Chargement des étudiants...</p>;
+  if (error) return <p className="message erreur">Erreur : {error}</p>;
 
   const etudiantsFiltres = etudiants.filter((etudiant) =>
     etudiant.filiere.toLowerCase().includes(recherche.toLowerCase()),
@@ -28,9 +50,9 @@ function Etudiants() {
     <>
       <StudentForm
         key={etudiantAModifier ? etudiantAModifier.id : "new"}
-        onAjouterEtudiant={ajouterEtudiant}
+        onAjouterEtudiant={handleAjouter}
         etudiantAModifier={etudiantAModifier}
-        onModifierEtudiant={enregistrerModification}
+        onModifierEtudiant={handleModifier}
       />
 
       <div className="actions">
