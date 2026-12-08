@@ -1,44 +1,35 @@
-import { useState } from "react";
+import { Link } from "react-router-dom";
 
-function StudentCard(props) {
-  const ville = props.ville || "Non renseignée";
-  const [coordonneesVisibles, setCoordonneesVisibles] = useState(false);
-
-  function basculerCoordonnees() {
-    setCoordonneesVisibles(!coordonneesVisibles);
-  }
-
+function StudentCard({
+  id,
+  prenom,
+  nom,
+  email,
+  telephone,
+  filiere,
+  anneeEtude,
+  groupe,
+  ville,
+  image,
+  onSupprimer,
+  onModifier,
+}) {
   return (
-    <div className="Card">
-      <img src={props.image} alt={props.nom} />
-      <h1>Fiche étudiant</h1>
+    <div className="card">
+      <img src={image} alt={`${prenom} ${nom}`} />
+      <h3>
+        {prenom} {nom}
+      </h3>
+      <p>Email : {email}</p>
+      <p>Téléphone : {telephone}</p>
+      <p>Filière : {filiere}</p>
+      <p>Année : {anneeEtude}</p>
+      <p>Groupe : {groupe}</p>
+      {ville && <p>Ville : {ville}</p>}
 
-      <p>Nom & Prénom : {props.prenom} {props.nom}</p>
-
-      {coordonneesVisibles && (
-        <>
-          <p>Email : {props.email}</p>
-          <p>Téléphone : {props.telephone}</p>
-        </>
-      )}
-
-      <p>Filière : {props.filiere}</p>
-      <p>Année : {props.annee}</p>
-      <p>Groupe : {props.groupe}</p>
-      <p>Ville : {ville}</p>
-
-      <div className="boutons">
-        <button onClick={basculerCoordonnees}>
-          {coordonneesVisibles
-            ? "Masquer les coordonnées"
-            : "Afficher les coordonnées"}
-        </button>
-        <a href={`mailto:${props.email}`}>
-          <button>Contacter</button>
-        </a>
-        <button onClick={() => onModifier(etudiant)}>Modifier</button>
-        <button onClick={() => onSupprimer(etudiant)}>Supprimer</button>
-      </div>
+      <Link to={`/etudiants/${id}`}>Voir détails</Link>
+      <button onClick={() => onModifier(id)}>Modifier</button>
+      <button onClick={() => onSupprimer(id)}>Supprimer</button>
     </div>
   );
 }

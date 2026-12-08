@@ -1,0 +1,41 @@
+.contact {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 40px 30px;
+  background-color: #f5f6fa;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.contact h1 {
+  color: #8e1b8e;
+  font-size: 48px;
+  font-weight: 500;
+  margin: 0 0 15px;
+}
+
+.contact p {
+  color: #555;
+  margin: 10px 0;
+}
+
+/* La première phrase un peu plus visible */
+.contact p:first-of-type {
+  color: #2c3e50;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.contact a {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 10px 30px;
+  background-color: #f0e0c8;
+  color: #333;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.contact a:hover {
+  background-color: #e6d0b0;
+}
